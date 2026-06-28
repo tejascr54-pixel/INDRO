@@ -1,0 +1,51 @@
+name: Build and Upload ZIP
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build app
+        run: bun run build
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_PROJECT_ID: ${{ secrets.VITE_SUPABASE_PROJECT_ID }}
+
+      - name: Create ZIP of build output
+        run: |
+          cd dist
+          zip -r ../indro-build-${{ github.sha }}.zip .
+
+      - name: Upload build ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: indro-build-${{ github.sha }}
+          path: indro-build-${{ github.sha }}.zip
+          retention-days: 30
+
+      - name: Upload full source ZIP (optional)
+        uses: actions/upload-artifact@v4
+        with:
+          name: indro-source-${{ github.sha }}
+          path: |
+            .
+            !node_modules
+            !dist
+            !.git
+          retention-days: 14

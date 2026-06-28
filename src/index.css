@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* INDRO Design System — Futuristic web3 / blockchain trading
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Deep cosmic background */
+    --background: 232 47% 5%;
+    --foreground: 210 40% 98%;
+
+    --card: 232 40% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 232 40% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Electric cyan — primary brand */
+    --primary: 187 100% 55%;
+    --primary-foreground: 232 47% 5%;
+    --primary-glow: 187 100% 70%;
+
+    /* Violet accent */
+    --secondary: 268 90% 65%;
+    --secondary-foreground: 210 40% 98%;
+    --secondary-glow: 280 100% 75%;
+
+    --muted: 232 30% 14%;
+    --muted-foreground: 220 15% 65%;
+
+    --accent: 280 90% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    /* Trading semantics */
+    --bull: 152 85% 55%;
+    --bear: 0 90% 65%;
+
+    --destructive: 0 90% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 232 35% 18%;
+    --input: 232 35% 14%;
+    --ring: 187 100% 55%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(187 100% 55%), hsl(268 90% 65%));
+    --gradient-hero: radial-gradient(ellipse at top, hsl(268 90% 25% / 0.4), transparent 60%),
+                     radial-gradient(ellipse at bottom, hsl(187 100% 30% / 0.3), transparent 60%);
+    --gradient-card: linear-gradient(135deg, hsl(232 40% 10% / 0.8), hsl(232 40% 6% / 0.6));
+    --gradient-text: linear-gradient(135deg, hsl(187 100% 70%), hsl(280 100% 75%));
+
+    /* Shadows / glows */
+    --glow-primary: 0 0 40px hsl(187 100% 55% / 0.4);
+    --glow-secondary: 0 0 40px hsl(268 90% 65% / 0.4);
+    --glow-soft: 0 8px 32px hsl(232 47% 2% / 0.6);
+    --shadow-elegant: 0 20px 60px -20px hsl(187 100% 30% / 0.5);
+
+    /* Motion */
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --sidebar-background: 232 47% 5%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 187 100% 55%;
+    --sidebar-primary-foreground: 232 47% 5%;
+    --sidebar-accent: 232 30% 14%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 232 35% 18%;
+    --sidebar-ring: 187 100% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, hsl(268 90% 25% / 0.25), transparent),
+      radial-gradient(ellipse 60% 40% at 80% 80%, hsl(187 100% 30% / 0.18), transparent);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Orbitron', 'Space Grotesk', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(hsl(187 100% 55% / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(187 100% 55% / 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .glass {
+    background: hsl(232 40% 10% / 0.5);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid hsl(187 100% 55% / 0.12);
+  }
+
+  .glow-primary { box-shadow: var(--glow-primary); }
+  .glow-secondary { box-shadow: var(--glow-secondary); }
+}
+
+@layer components {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(187 100% 55% / 0.3), 0 0 40px hsl(187 100% 55% / 0.15); }
+  50% { box-shadow: 0 0 30px hsl(187 100% 55% / 0.6), 0 0 60px hsl(268 90% 65% / 0.3); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
